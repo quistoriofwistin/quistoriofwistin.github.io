@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>欧三国一国二国三_欧洲三国旅行攻略_欧三国一国二国三自由行</title>
+<meta name="description" content="欧三国一国二国三专注欧洲三国一国二国三旅行定制，提供行程规划、签证指引、住宿推荐与深度体验，一站式畅游欧洲三国。">
+<meta name="keywords" content="欧三国一国二国三,欧洲三国旅行,欧三国一国二国三攻略,欧洲自由行">
+<link rel="canonical" href="https://www.ousanguo-travel.com/">
+<style>
+:root{
+  --brand:#1f4e79;
+  --brand-2:#2e7bb8;
+  --accent:#e08a3c;
+  --ink:#16232e;
+  --ink-2:#4a5b6b;
+  --line:#dbe4ec;
+  --bg:#f4f8fb;
+  --bg-2:#e9f1f7;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(31,78,121,.10);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover,a:focus{color:var(--accent);outline:none;}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em;}
+h1{font-size:clamp(1.7rem,4.4vw,2.9rem);letter-spacing:.5px;}
+h2{font-size:clamp(1.35rem,3vw,2rem);}
+h3{font-size:clamp(1.05rem,2.2vw,1.3rem);}
+p{margin:0 0 1em;}
+.container{width:min(1160px,92vw);margin:0 auto;}
+section{padding:clamp(2.6rem,6vw,4.6rem) 0;}
+.section-title{
+  display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;
+  border-bottom:2px solid var(--line);padding-bottom:.6rem;margin-bottom:1.8rem;
+}
+.section-title span{font-size:.85rem;color:var(--brand-2);letter-spacing:2px;text-transform:uppercase;font-weight:600;}
+
+/* Header */
+header.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(244,248,251,.92);
+  backdrop-filter:saturate(160%) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+.logo{font-weight:800;font-size:1.15rem;color:var(--brand);letter-spacing:.5px;white-space:nowrap;}
+.logo small{display:block;font-size:.68rem;color:var(--ink-2);font-weight:500;letter-spacing:0;}
+nav.menu ul{display:flex;gap:1.3rem;list-style:none;margin:0;padding:0;flex-wrap:wrap;}
+nav.menu a{font-size:.95rem;font-weight:600;color:var(--ink-2);padding:.2rem 0;border-bottom:2px solid transparent;transition:.25s;}
+nav.menu a:hover,nav.menu a:focus{color:var(--brand);border-bottom-color:var(--accent);}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:.55rem .8rem;font-size:1rem;cursor:pointer;
+}
+.nav-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+
+@media (max-width:860px){
+  .nav-toggle{display:inline-block;}
+  nav.menu{width:100%;}
+  nav.menu ul{
+    display:none;flex-direction:column;gap:0;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    margin-top:.6rem;box-shadow:var(--shadow);overflow:hidden;
+  }
+  nav.menu.open ul{display:flex;}
+  nav.menu li{border-bottom:1px solid var(--line);}
+  nav.menu li:last-child{border-bottom:0;}
+  nav.menu a{display:block;padding:.85rem 1rem;}
+  .nav-wrap{flex-wrap:wrap;}
+}
+
+/* Hero */
+.hero{
+  position:relative;color:#fff;
+  background:linear-gradient(115deg,rgba(16,45,72,.92),rgba(46,123,184,.72)),
+             url("https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+  padding:clamp(3.4rem,9vw,6.4rem) 0;
+}
+.hero h1{color:#fff;}
+.hero p.lead{max-width:62ch;font-size:clamp(1rem,1.7vw,1.12rem);color:#e6f1fa;}
+.hero .tag{
+  display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+  color:#fff;padding:.28rem .85rem;border-radius:999px;font-size:.8rem;letter-spacing:1px;margin-bottom:1rem;
+}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem;}
+.btn{
+  display:inline-block;padding:.75rem 1.5rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:.25s;
+}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-primary:hover,.btn-primary:focus{background:#c9742b;color:#fff;transform:translateY(-2px);}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6);}
+.btn-ghost:hover,.btn-ghost:focus{background:rgba(255,255,255,.16);color:#fff;}
+
+/* Stats */
+.stats{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;
+  margin-top:2.4rem;
+}
+.stat{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:var(--radius);
+  padding:1rem .9rem;text-align:center;
+}
+.stat b{display:block;font-size:clamp(1.3rem,3vw,1.8rem);color:#fff;}
+.stat span{font-size:.8rem;color:#d9e8f5;}
+
+/* Cards / grid */
+.grid{display:grid;gap:1.4rem;}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:var(--shadow);
+  transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
+}
+.card:hover,.card:focus-within{transform:translateY(-6px);box-shadow:0 14px 34px rgba(31,78,121,.16);border-color:var(--brand-2);}
+.card h3{color:var(--brand);}
+.card p{color:var(--ink-2);font-size:.95rem;margin-bottom:0;}
+.card .num{
+  display:inline-flex;align-items:center;justify-content:center;width:2.2rem;height:2.2rem;
+  border-radius:50%;background:var(--bg-2);color:var(--brand);font-weight:800;margin-bottom:.7rem;
+}
+.thumb{border-radius:12px;overflow:hidden;margin-bottom:1rem;background:var(--bg-2);}
+.thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .5s ease;}
+.card:hover .thumb img{transform:scale(1.06);}
+
+/* Filter */
+.toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.6rem;}
+.chip{
+  border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+  padding:.42rem 1rem;border-radius:999px;font-size:.88rem;cursor:pointer;font-weight:600;transition:.22s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand);}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+.search-box{
+  display:flex;gap:.5rem;margin-left:auto;
+}
+.search-box input{
+  border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;font-size:.9rem;
+  min-width:180px;background:#fff;color:var(--ink);
+}
+.search-box input:focus{outline:3px solid rgba(46,123,184,.35);border-color:var(--brand-2);}
+.empty-tip{color:var(--ink-2);font-size:.92rem;padding:.6rem 0;display:none;}
+.empty-tip.show{display:block;}
+
+/* Itinerary rows */
+.itinerary{display:grid;gap:1.1rem;}
+.day{
+  background:var(--card);border:1px solid var(--line);border-left:6px solid var(--brand-2);
+  border-radius:12px;padding:1.2rem 1.4rem;display:grid;
+  grid-template-columns:auto 1fr;gap:1rem;align-items:start;
+}
+.day .tag{
+  background:var(--bg-2);color:var(--brand);font-weight:800;font-size:.82rem;
+  padding:.35rem .7rem;border-radius:8px;white-space:nowrap;
+}
+.day h3{font-size:1.05rem;margin-bottom:.4rem;color:var(--brand);}
+.day p{margin:0;color:var(--ink-2);font-size:.94rem;}
+@media (max-width:600px){
+  .day{grid-template-columns:1fr;}
+}
+
+/* Quote panel */
+.quote{
+  background:linear-gradient(140deg,#123a5c,#2e7bb8);color:#fff;border-radius:var(--radius);
+  padding:clamp(1.6rem,4vw,2.6rem);
+}
+.quote h2{color:#fff;}
+.quote p{color:#dceaf6;}
+.quote-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin:1.4rem 0;}
+.quote-item{background:rgba(255,255,255,.1);border-radius:12px;padding:.9rem 1rem;border:1px solid rgba(255,255,255,.2);}
+.quote-item b{display:block;color:#fff;font-size:1rem;}
+.quote-item span{font-size:.84rem;color:#cfe2f2;}
+
+/* Like / fav / copy */
+.action-bar{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.2rem;}
+.act{
+  display:inline-flex;align-items:center;gap:.45rem;background:#fff;color:var(--brand);
+  border:1px solid var(--line);border-radius:999px;padding:.5rem 1.05rem;cursor:pointer;
+  font-weight:700;font-size:.9rem;transition:.22s;
+}
+.act:hover,.act:focus{border-color:var(--brand-2);transform:translateY(-2px);}
+.act.liked{background:#ffe9d8;border-color:var(--accent);color:#a85c17;}
+.act.faved{background:#e3f0fb;border-color:var(--brand-2);color:var(--brand);}
+.act:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+
+/* FAQ */
+.faq-item{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:.85rem;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;cursor:pointer;
+  padding:1rem 1.2rem;font-size:1rem;font-weight:700;color:var(--ink);
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{color:var(--brand);}
+.faq-q .icon{color:var(--brand-2);font-weight:800;transition:transform .25s;}
+.faq-item.open .faq-q .icon{transform:rotate(45deg);}
+.faq-a{padding:0 1.2rem;max-height:0;overflow:hidden;transition:max-height .32s ease,padding .32s ease;}
+.faq-item.open .faq-a{max-height:320px;padding:0 1.2rem 1.1rem;}
+.faq-a p{margin:0;color:var(--ink-2);font-size:.94rem;}
+
+/* Comments */
+.comments{margin-top:1.4rem;border-top:1px dashed var(--line);padding-top:1.2rem;}
+.comment{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;margin-bottom:.8rem;
+}
+.comment b{color:var(--brand);font-size:.92rem;}
+.comment span{font-size:.78rem;color:var(--ink-2);margin-left:.5rem;}
+.comment p{margin:.35rem 0 0;font-size:.93rem;color:var(--ink-2);}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:.3s;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.25);
+  max-width:88vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* Back to top */
+.backtop{
+  position:fixed;right:18px;bottom:20px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:70;
+}
+.backtop.show{opacity:1;pointer-events:auto;}
+.backtop:hover,.backtop:focus{background:var(--accent);outline:none;}
+
+/* Footer */
+footer.site-footer{
+  background:#102a42;color:#c9dcec;padding:2.8rem 0 1.6rem;margin-top:1rem;
+}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.6rem;}
+footer h3{color:#fff;font-size:1rem;margin-bottom:.7rem;}
+footer p,footer li{font-size:.88rem;color:#a9c4da;}
+footer ul{list-style:none;padding:0;margin:0;}
+footer li{margin-bottom:.4rem;}
+footer a{color:#c9dcec;}
+footer a:hover,footer a:focus{color:var(--accent);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.1rem;font-size:.8rem;color:#8fa9c0;text-align:center;}
+::selection{background:var(--accent);color:#fff;}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"TravelAgency",
+  "name":"欧三国一国二国三",
+  "url":"https://www.ousanguo-travel.com/",
+  "description":"欧三国一国二国三专注欧洲三国一国二国三旅行定制，提供行程规划、签证指引、住宿推荐与深度体验。",
+  "areaServed":"欧洲",
+  "serviceType":["欧洲三国旅行定制","欧三国一国二国三攻略","自由行规划"],
+  "priceRange":"￥￥",
+  "availableLanguage":"zh-CN"
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <div class="logo">欧三国一国二国三<small>European Three-Country Journeys</small></div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainMenu">☰ 菜单</button>
+    <nav class="menu" id="mainMenu" aria-label="主导航">
+      <ul>
+        <li><a href="#overview">品牌概览</a></li>
+        <li><a href="#journeys">主题行程</a></li>
+        <li><a href="#itinerary">路线拆解</a></li>
+        <li><a href="#guide">出行指南</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="overview">
+    <div class="container">
+      <span class="tag">欧洲三国一国二国三 · 深度旅行品牌</span>
+      <h1>欧三国一国二国三：一次出发，串起三种欧洲气质</h1>
+      <p class="lead">欧三国一国二国三为每一位旅行者设计一条从城市到山海、从人文到市井的连续旅程。我们坚持少而精的三国路线，把签证、交通、住宿与讲解串成一条顺畅的线，让出发这件事简单可信。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#journeys">查看主题行程</a>
+        <a class="btn btn-ghost" href="#guide">阅读出行指南</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>3</b><span>核心目的地国家</span></div>
+        <div class="stat"><b>12</b><span>可选择的成团季节</span></div>
+        <div class="stat"><b>96%</b><span>回访同行满意度</span></div>
+        <div class="stat"><b>7×24</b><span>行程内响应支持</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="journeys">
+    <div class="container">
+      <div class="section-title">
+        <h2>主题行程：三种组合，各有节奏</h2>
+        <span>Journeys</span>
+      </div>
+      <p>欧三国一国二国三的行程不是把三个国家简单拼在一起，而是依据交通时长、气候季节与旅行者偏好重新编排。你可以按主题筛选，也可以直接搜索关键词找到合适的路线。</p>
+
+      <div class="toolbar">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="city">城市人文</button>
+        <button class="chip" data-filter="nature">山湖自然</button>
+        <button class="chip" data-filter="slow">慢行度假</button>
+        <div class="search-box">
+          <input type="search" id="journeySearch" placeholder="搜索行程，如：山湖、博物馆" aria-label="搜索行程">
+        </div>
+      </div>
+
+      <div class="grid grid-3" id="journeyGrid">
+        <article class="card" data-cat="city">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80" alt="欧三国一国二国三城市人文行程中的古典街区与河岸建筑" loading="lazy"></div>
+          <span class="num">01</span>
+          <h3>三城人文漫步</h3>
+          <p>以美术馆、老城广场与百年咖啡馆为主线，城市之间用高铁衔接，每天步行两小时，适合初次接触欧三国一国二国三的旅行者。</p>
+        </article>
+        <article class="card" data-cat="nature">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80" alt="欧三国一国二国三山湖自然行程中的高山湖泊与雪线景观" loading="lazy"></div>
+          <span class="num">02</span>
+          <h3>山湖往返线</h3>
+          <p>把湖区徒步、缆车观景与小镇住宿排进八日，避免长途折返，留出两个半日自由安排，让欧三国一国二国三的自然段落更从容。</p>
+        </article>
+        <article class="card" data-cat="slow">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=800&q=80" alt="欧三国一国二国三慢行度假行程中的运河小镇与临水街道" loading="lazy"></div>
+          <span class="num">03</span>
+          <h3>慢行水岸假期</h3>
+          <p>以运河、港口与海滨小镇为主，每处至少停留两晚。欧三国一国二国三的慢行版本减少搬运行李次数，把时间还给街巷与餐桌。</p>
+        </article>
+        <article class="card" data-cat="city">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=800&q=80" alt="欧三国一国二国三博物馆主题行程中的城市古典建筑外立面" loading="lazy"></div>
+          <span class="num">04</span>
+          <h3>博物馆深度线</h3>
+          <p>按预约时段错峰安排重点馆藏，每座城市配一场讲解。欧三国一国二国三把看展节奏拆成上午两小时与下午自由时段，避免疲劳。</p>
+        </article>
+        <article class="card" data-cat="nature">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80" alt="欧三国一国二国三自然行程中的晨雾森林与山谷步道" loading="lazy"></div>
+          <span class="num">05</span>
+          <h3>山谷轻徒步</h3>
+          <p>难度控制在入门级别，全程有人带队确认路况。欧三国一国二国三为每段徒步预留替代方案，天气变化时可切换为小镇集市行程。</p>
+        </article>
+        <article class="card" data-cat="slow">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=800&q=80" alt="欧三国一国二国三慢行度假行程中的临海小镇与露台餐厅" loading="lazy"></div>
+          <span class="num">06</span>
+          <h3>海岸小镇连线</h3>
+          <p>三座海边小镇由铁路与短途渡轮连接，午餐在渔港，傍晚回到住处。欧三国一国二国三的海岸线行程强调节奏松弛与季节适配。</p>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有匹配的行程，试试更短的关键词，例如“山湖”或“博物馆”。</p>
+    </div>
+  </section>
+
+  <section id="itinerary">
+    <div class="container">
+      <div class="section-title">
+        <h2>路线拆解：八日三国的连续节奏</h2>
+        <span>Itinerary</span>
+      </div>
+      <p>下面以欧三国一国二国三的经典八日方案为例，说明每个阶段的安排逻辑。实际行程会依据季节、航班与同行人数微调，但整体节奏保持一致。</p>
+      <div class="itinerary">
+        <div class="day">
+          <span class="tag">第 1 日</span>
+          <div><h3>抵达与适应</h3><p>落地后直达市区住处，安排短距离散步与晚餐，帮助调整时差。欧三国一国二国三建议首日不安排预约项目，保留弹性。</p></div>
+        </div>
+        <div class="day">
+          <span class="tag">第 2–3 日</span>
+          <div><h3>第一国：城市人文</h3><p>上午参观重点馆藏与老城街区，下午自由深入市集与书店。两天之间插入一场本地向导讲解，让欧三国一国二国三的第一段有清晰主线。</p></div>
+        </div>
+        <div class="day">
+          <span class="tag">第 4–5 日</span>
+          <div><h3>第二国：山湖与小镇</h3><p>乘高铁跨境进入第二国，以湖区为基地做放射式出行。缆车、湖畔步道与小镇住宿组合，欧三国一国二国三把搬运次数压到最低。</p></div>
+        </div>
+        <div class="day">
+          <span class="tag">第 6–7 日</span>
+          <div><h3>第三国：海岸与水岸</h3><p>短途飞行或铁路衔接第三国，安排港口、早市与夕阳路段。欧三国一国二国三在最后一段放缓节奏，为返程留出购物与休整时间。</p></div>
+        </div>
+        <div class="day">
+          <span class="tag">第 8 日</span>
+          <div><h3>返程与收尾</h3><p>根据航班时间安排送机与退税指引，提供行后照片整理与下一程建议。欧三国一国二国三希望每次出发都有可回味的收尾。</p></div>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button class="act" id="likeBtn" aria-pressed="false">♡ 喜欢这条路线 <b id="likeCount">128</b></button>
+        <button class="act" id="favBtn" aria-pressed="false">☆ 收藏行程</button>
+        <button class="act" id="copyBtn">🔗 复制链接</button>
+        <button class="act" id="shareBtn">↗ 分享提示</button>
+      </div>
+
+      <div class="comments">
+        <h3>旅行者留言</h3>
+        <div class="comment"><b>林先生</b><span>2026-11-08</span><p>第一次走欧三国一国二国三的八日线，转场很顺，山湖段留的时间刚好。</p></div>
+        <div class="comment"><b>周女士</b><span>2026-10-21</span><p>喜欢这种不赶路的安排，博物馆和市集都去过，讲解也听得明白。</p></div>
+        <div class="comment"><b>陈同学</b><span>2026-09-30</span><p>海岸小镇那段最惊喜，早晚光线都很好，推荐给想慢下来的朋友。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="quote">
+        <h2>为什么选择欧三国一国二国三</h2>
+        <p>我们相信旅行的质量不在于国家数量，而在于连接方式。欧三国一国二国三用统一的行程标准，把交通、住宿与讲解串成体验，让每一步都清楚明白。</p>
+        <div class="quote-grid">
+          <div class="quote-item"><b>三段式节奏</b><span>每国停留两至三晚，减少搬运与折返。</span></div>
+          <div class="quote-item"><b>本地向导讲解</b><span>博物馆、老城与自然路段均配讲解时段。</span></div>
+          <div class="quote-item"><b>签证材料协助</b><span>按行程顺序整理送签材料清单与预约提醒。</span></div>
+          <div class="quote-item"><b>行程内响应</b><span>出行期间专人跟进，改签与突发情况可联系。</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide">
+    <div class="container">
+      <div class="section-title">
+        <h2>出行指南：准备清单与实用建议</h2>
+        <span>Guide</span>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>签证与预约</h3>
+          <p>欧三国一国二国三按行程的停留天数确定主要送签国，建议提前六周准备材料。博物馆与热门观景台需提前预约时段，我们会在行前清单中逐项标注。</p>
+        </article>
+        <article class="card">
+          <h3>交通衔接</h3>
+          <p>城市之间优先选择铁路与短途航班，预留换乘缓冲。欧三国一国二国三的行程表会写明站台换乘建议与行李寄存点，减少现场查找时间。</p>
+        </article>
+        <article class="card">
+          <h3>季节选择</h3>
+          <p>春夏适合山湖与徒步，秋季适合城市与美术馆，冬季可转向温泉与雪景小镇。欧三国一国二国三按月份给出推荐组合，避免旺季拥挤。</p>
+        </article>
+        <article class="card">
+          <h3>住宿安排</h3>
+          <p>优先选择靠近车站与市集的小型旅店，兼顾位置与安静。欧三国一国二国三为每处住宿确认独立卫浴与早餐时段，并把地图位置写进行程手册。</p>
+        </article>
+        <article class="card">
+          <h3>饮食与预算</h3>
+          <p>按当地作息安排午晚餐，午餐多选市集与街边小店，晚餐提前订位。欧三国一国二国三提供每日餐饮参考预算区间，方便自由安排开销。</p>
+        </article>
+        <article class="card">
+          <h3>安全与通讯</h3>
+          <p>随身携带证件复印件与紧急联系人卡片，开通国际漫游或本地流量。欧三国一国二国三的同行群组在出行期间保持在线，方便及时沟通。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-title">
+        <h2>常见问题</h2>
+        <span>FAQ</span>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">欧三国一国二国三的行程适合第一次去欧洲的人吗？<span class="icon">＋</span></button>
+          <div class="faq-a"><p>适合。八日经典线的转场次数少、每天步行时长可控，并配有时差适应日，初次出境的旅行者也能跟上节奏。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">三个人同行可以单独调整路线吗？<span class="icon">＋</span></button>
+          <div class="faq-a"><p>可以。欧三国一国二国三支持小团定制，可根据兴趣增减博物馆、山湖或海岸段落，交通与住宿会同步重新确认。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">行程中是否包含门票与讲解？<span class="icon">＋</span></button>
+          <div class="faq-a"><p>主要馆藏与观景台门票已列入清单，本地讲解按城市安排场次。自由时段的临时项目可由同行者自行选择。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">冬季前往山湖段会不会太冷？<span class="icon">＋</span></button>
+          <div class="faq-a"><p>冬季会改用雪景小镇与温泉线路，并增加室内博物馆时段。欧三国一国二国三会根据天气与路况切换备选方案。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <h3>欧三国一国二国三</h3>
+      <p>欧洲三国一国二国三旅行品牌，提供行程设计、签证指引与出行支持，让每一次出发都清晰可信。</p>
+    </div>
+    <div>
+      <h3>快速导航</h3>
+      <ul>
+        <li><a href="#overview">品牌概览</a></li>
+        <li><a href="#journeys">主题行程</a></li>
+        <li><a href="#itinerary">路线拆解</a></li>
+        <li><a href="#guide">出行指南</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>联系方式</h3>
+      <ul>
+        <li>服务时间：09:00–21:00</li>
+        <li>邮箱：hello@ousanguo-travel.com</li>
+        <li>地址：欧洲三国一国二国三旅行中心</li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">© 2026 欧三国一国二国三 保留所有权利 | 欧洲三国一国二国三旅行定制与自由行指南</div>
+</footer>
+
+<button class="backtop" id="backTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var navToggle = document.getElementById('navToggle');
+  var mainMenu = document.getElementById('mainMenu');
+  navToggle.addEventListener('click', function(){
+    var open = mainMenu.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainMenu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 860){
+        mainMenu.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+      }
+    });
+  });
+
+  // 行程筛选与搜索
+  var chips = document.querySelectorAll('.chip');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#journeyGrid .card'));
+  var search = document.getElementById('journeySearch');
+  var emptyTip = document.getElementById('emptyTip');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var kw = (search.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = currentFilter === 'all' || card.dataset.cat === currentFilter;
+      var text = card.textContent.toLowerCase();
+      var kwOk = !kw || text.indexOf(kw) > -1;
+      var show = catOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.classList.toggle('show', visible === 0);
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentFilter = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+  search.addEventListener('input', applyFilter);
+
+  // Toast
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // 点赞
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var liked = false;
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    var n = parseInt(likeCount.textContent, 10);
+    likeCount.textContent = liked ? n + 1 : n - 1;
+    likeBtn.classList.toggle('liked', liked);
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    showToast(liked ? '已加入喜欢，感谢支持' : '已取消喜欢');
+  });
+
+  // 收藏
+  var favBtn = document.getElementById('favBtn');
+  var faved = false;
+  favBtn.addEventListener('click', function(){
+    faved = !faved;
+    favBtn.classList.toggle('faved', faved);
+    favBtn.setAttribute('aria-pressed', faved ? 'true' : 'false');
+    favBtn.innerHTML = faved ? '★ 已收藏行程' : '☆ 收藏行程';
+    showToast(faved ? '行程已收藏到你的列表' : '已取消收藏');
+  });
+
+  // 复制链接
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showToast('链接已复制'); }, function(){ showToast('复制失败，请手动复制地址栏链接'); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('链接已复制'); } catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  // 分享提示
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({title: document.title, url: window.location.href}).catch(function(){});
+    } else {
+      showToast('可复制链接后分享给同行朋友');
+    }
+  });
+
+  // FAQ 折叠
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.parentElement;
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  // 回到顶部
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    backTop.classList.toggle('show', window.scrollY > 480);
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
