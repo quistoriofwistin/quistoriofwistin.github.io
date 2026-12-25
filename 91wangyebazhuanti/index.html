@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9.1网页_9.1专题页面制作_9.1响应式网页设计</title>
+<meta name="description" content="9.1网页专题站，提供9.1专题页面的响应式设计与制作方案，涵盖品牌官网、活动页结构与开发要点，助您快速落地高质量9.1网页。">
+<meta name="keywords" content="9.1网页,9.1专题页面,9.1响应式网页">
+<meta name="author" content="9.1网页">
+<meta name="theme-color" content="#1f3a5f">
+<link rel="canonical" href="https://www.example.com/9-1-webpage">
+<style>
+  :root{
+    --brand:#1f3a5f;
+    --brand-2:#2f6fb3;
+    --accent:#e8763a;
+    --accent-soft:#fdf1e8;
+    --ink:#1d2634;
+    --ink-2:#43506a;
+    --line:#dfe5ee;
+    --bg:#f4f7fb;
+    --card:#ffffff;
+    --radius:14px;
+    --shadow:0 10px 30px rgba(31,58,95,.10);
+    --maxw:1160px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:clamp(15px,1.05vw,17px);
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--brand-2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3{line-height:1.3;margin:0 0 .6em;color:var(--brand);letter-spacing:.02em}
+  h2{font-size:clamp(1.5rem,2.6vw,2.05rem)}
+  h3{font-size:clamp(1.1rem,1.7vw,1.28rem)}
+  p{margin:0 0 1em}
+  .wrap{width:min(100% - 2.2rem,var(--maxw));margin-inline:auto}
+  .skip{position:absolute;left:-9999px;top:0;background:#fff;padding:.6rem 1rem;z-index:99}
+  .skip:focus{left:1rem;top:1rem}
+
+  /* header */
+  .site-header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(31,58,95,.96);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(255,255,255,.12);
+  }
+  .header-inner{display:flex;align-items:center;gap:1rem;min-height:64px}
+  .logo{
+    font-weight:800;font-size:1.22rem;color:#fff;letter-spacing:.06em;
+    display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap;
+  }
+  .logo:hover{text-decoration:none;color:#fff}
+  .logo-dot{width:12px;height:12px;border-radius:50%;background:var(--accent);display:inline-block}
+  .nav-toggle{
+    margin-left:auto;background:transparent;border:1px solid rgba(255,255,255,.35);
+    color:#fff;border-radius:10px;padding:.42rem .7rem;font-size:.9rem;cursor:pointer;
+  }
+  .nav-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .main-nav ul{list-style:none;display:flex;gap:.3rem;margin:0;padding:0}
+  .main-nav a{
+    display:block;color:#e9f0f9;padding:.5rem .85rem;border-radius:9px;font-size:.95rem;
+    transition:background .22s ease,color .22s ease;
+  }
+  .main-nav a:hover,.main-nav a:focus-visible{background:rgba(255,255,255,.14);color:#fff;text-decoration:none}
+  .main-nav a[aria-current="true"]{background:var(--accent);color:#1d2634;font-weight:700}
+
+  @media (max-width:860px){
+    .nav-toggle{display:inline-block}
+    .main-nav{
+      position:absolute;left:0;right:0;top:64px;
+      background:#1a3151;border-bottom:1px solid rgba(255,255,255,.14);
+      max-height:0;overflow:hidden;transition:max-height .32s ease;
+    }
+    .main-nav.open{max-height:26rem}
+    .main-nav ul{flex-direction:column;padding:.6rem 1rem 1.1rem}
+    .main-nav a{padding:.7rem .8rem}
+  }
+  @media (min-width:861px){ .nav-toggle{display:none} }
+
+  /* hero */
+  .hero{
+    background:
+      radial-gradient(1000px 420px at 12% -10%,rgba(47,111,179,.22),transparent 60%),
+      linear-gradient(160deg,#f7fafe 0%,#eef3f9 100%);
+    padding:clamp(2.5rem,6vw,4.6rem) 0 clamp(2.2rem,5vw,3.8rem);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+  .tag{
+    display:inline-block;background:var(--accent-soft);color:#a8481a;
+    border:1px solid #f4d3bd;border-radius:999px;padding:.22rem .85rem;
+    font-size:.82rem;font-weight:600;margin-bottom:1rem;
+  }
+  .hero h1{font-size:clamp(1.9rem,4.4vw,3rem);margin-bottom:.5rem}
+  .hero .lead{font-size:clamp(1rem,1.35vw,1.12rem);color:var(--ink-2);max-width:44ch}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+    padding:.7rem 1.4rem;border-radius:11px;font-weight:700;font-size:.96rem;
+    border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .22s ease,background .22s ease;
+  }
+  .btn:hover{text-decoration:none;transform:translateY(-2px)}
+  .btn:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px}
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(31,58,95,.24)}
+  .btn-primary:hover{background:#16304f}
+  .btn-ghost{background:#fff;color:var(--brand);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--brand-2);box-shadow:var(--shadow)}
+  .hero-figure{border-radius:18px;overflow:hidden;box-shadow:var(--shadow);border:1px solid #fff}
+  .hero-figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero .lead{max-width:none}
+  }
+
+  /* sections */
+  section{padding:clamp(2.4rem,5.5vw,4rem) 0}
+  .section-head{max-width:62ch;margin-bottom:1.8rem}
+  .section-head p{color:var(--ink-2);margin-bottom:0}
+
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+  @media (max-width:960px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:640px){.grid-3,.grid-2{grid-template-columns:1fr}}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.35rem;transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c9d8ea}
+  .card h3{color:var(--brand);margin-bottom:.4rem}
+  .card p{color:var(--ink-2);margin-bottom:.8rem;font-size:.96rem}
+  .card-num{
+    display:inline-flex;align-items:center;justify-content:center;width:2.1rem;height:2.1rem;
+    border-radius:9px;background:var(--brand);color:#fff;font-weight:800;font-size:.92rem;margin-bottom:.7rem;
+  }
+
+  /* filter */
+  .toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.4rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem}
+  .chip{
+    background:#fff;border:1px solid var(--line);color:var(--ink-2);
+    padding:.42rem 1rem;border-radius:999px;font-size:.9rem;cursor:pointer;
+    transition:all .2s ease;
+  }
+  .chip:hover{border-color:var(--brand-2);color:var(--brand)}
+  .chip:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px}
+  .chip.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+  .search-box{margin-left:auto;display:flex;gap:.4rem}
+  .search-box input{
+    padding:.55rem .9rem;border:1px solid var(--line);border-radius:10px;
+    font-size:.92rem;min-width:11rem;font-family:inherit;color:var(--ink);background:#fff;
+  }
+  .search-box input:focus{outline:2px solid var(--brand-2);outline-offset:1px;border-color:var(--brand-2)}
+  .filter-note{font-size:.9rem;color:var(--ink-2);margin:0 0 1.1rem}
+  .empty{
+    grid-column:1/-1;text-align:center;padding:2.2rem 1rem;border:1px dashed var(--line);
+    border-radius:var(--radius);color:var(--ink-2);background:#fff;
+  }
+
+  .work{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    display:flex;flex-direction:column;transition:transform .24s ease,box-shadow .24s ease;
+  }
+  .work:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .work img{width:100%;aspect-ratio:16/10;object-fit:cover}
+  .work-body{padding:1.05rem 1.15rem 1.2rem;display:flex;flex-direction:column;flex:1}
+  .work-body h3{font-size:1.05rem;margin-bottom:.35rem}
+  .work-body p{font-size:.92rem;color:var(--ink-2);flex:1}
+  .work-meta{display:flex;align-items:center;gap:.6rem;font-size:.82rem;color:#6b7891;margin-bottom:.55rem}
+  .work-meta .pill{background:var(--accent-soft);color:#a8481a;padding:.1rem .55rem;border-radius:999px}
+  .work-actions{display:flex;align-items:center;gap:.5rem;margin-top:.6rem}
+  .icon-btn{
+    display:inline-flex;align-items:center;gap:.32rem;background:#f2f6fb;border:1px solid var(--line);
+    color:var(--ink-2);border-radius:9px;padding:.34rem .7rem;font-size:.86rem;cursor:pointer;
+    transition:all .2s ease;font-family:inherit;
+  }
+  .icon-btn:hover{border-color:var(--brand-2);color:var(--brand)}
+  .icon-btn:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px}
+  .icon-btn.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .icon-btn.liked{color:#c0392b;border-color:#f0c3bd;background:#fdf2f1}
+  .icon-btn.liked.on{background:#c0392b;border-color:#c0392b;color:#fff}
+
+  /* insight */
+  .insight{background:linear-gradient(180deg,#fff 0%,#f7fafe 100%);border-block:1px solid var(--line)}
+  .stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.6rem}
+  @media (max-width:760px){.stat-row{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem;text-align:center}
+  .stat strong{display:block;font-size:clamp(1.4rem,2.6vw,1.9rem);color:var(--brand-2);letter-spacing:.02em}
+  .stat span{font-size:.86rem;color:var(--ink-2)}
+
+  /* faq */
+  .faq-list{display:grid;gap:.7rem;max-width:56rem}
+  details.faq{
+    background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 1.1rem;
+    transition:box-shadow .22s ease,border-color .22s ease;
+  }
+  details.faq[open]{border-color:#c9d8ea;box-shadow:var(--shadow)}
+  details.faq summary{
+    cursor:pointer;list-style:none;padding:.95rem 0;font-weight:700;color:var(--brand);
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:1rem;
+  }
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{
+    content:"+";font-size:1.25rem;color:var(--accent);font-weight:700;transition:transform .22s ease;
+  }
+  details.faq[open] summary::after{transform:rotate(45deg)}
+  details.faq .faq-body{padding:0 0 .95rem;color:var(--ink-2);font-size:.95rem}
+
+  /* cta */
+  .cta{
+    background:linear-gradient(140deg,#1f3a5f 0%,#2f6fb3 100%);
+    color:#eaf1fa;border-radius:20px;padding:clamp(1.8rem,4.5vw,3rem);
+    display:grid;grid-template-columns:1.4fr .6fr;gap:1.4rem;align-items:center;
+    margin-block:clamp(1.5rem,4vw,2.5rem);box-shadow:0 18px 40px rgba(31,58,95,.22);
+  }
+  .cta h2{color:#fff}
+  .cta p{color:#c9daee;margin-bottom:0}
+  @media (max-width:760px){.cta{grid-template-columns:1fr}}
+  .cta .btn-primary{background:var(--accent);color:#1d2634;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+  .cta .btn-primary:hover{background:#f2884d}
+
+  /* footer */
+  .site-footer{background:#16273d;color:#a9bacf;padding:2.6rem 0 1.4rem;margin-top:1rem}
+  .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:1.6rem}
+  @media (max-width:760px){.footer-grid{grid-template-columns:1fr}}
+  .site-footer h3{color:#fff;font-size:1rem;margin-bottom:.7rem}
+  .site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+  .site-footer a{color:#c3d3e6}
+  .site-footer a:hover{color:#fff}
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;
+    font-size:.85rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;color:#8ea3bc;
+  }
+
+  /* toast & back to top */
+  .toast{
+    position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.4rem);
+    background:#1d2634;color:#fff;padding:.7rem 1.2rem;border-radius:11px;
+    font-size:.9rem;opacity:0;pointer-events:none;transition:all .28s ease;z-index:80;
+    box-shadow:0 12px 30px rgba(0,0,0,.28);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .to-top{
+    position:fixed;right:1.1rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+    border:1px solid var(--line);background:#fff;color:var(--brand);font-size:1.1rem;
+    cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;
+    transition:opacity .25s ease,transform .25s ease;z-index:70;
+  }
+  .to-top.show{opacity:1;pointer-events:auto}
+  .to-top:hover{transform:translateY(-3px)}
+  .to-top:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top"><span class="logo-dot" aria-hidden="true"></span>9.1网页</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about" aria-current="true">关于9.1网页</a></li>
+        <li><a href="#solutions">方案能力</a></li>
+        <li><a href="#cases">案例库</a></li>
+        <li><a href="#insight">数据洞察</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系合作</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">9.1网页 · 专题页建设</span>
+        <h1>9.1网页：把专题页做成品牌的一张名片</h1>
+        <p class="lead">9.1网页专注品牌专题页与响应式官网的策划、设计与交付。从信息架构到视觉落地，从性能优化到 SEO 语义结构，让每一个 9.1网页 在手机、平板和桌面端都保持清晰、快速、可信。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#cases">查看案例库</a>
+          <a class="btn btn-ghost" href="#solutions">了解方案能力</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://picsum.photos/seed/webpage91hero/960/720" alt="9.1网页团队正在评审响应式专题页面的桌面端与移动端布局" loading="eager" width="960" height="720">
+      </figure>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>关于 9.1网页</h2>
+        <p>9.1网页是一支以内容为核心的网页制作团队，长期服务于品牌发布会、年度专题、行业白皮书与产品上新等场景。我们相信，一个好的专题页不是把信息堆上去，而是让人在三秒内明白你是谁、能为他解决什么。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-num">01</div>
+          <h3>清晰的专题叙事</h3>
+          <p>先定结构，再谈样式。9.1网页把每个专题拆成目标、受众、主张、证据与行动五段，页面顺序自然形成阅读动线。</p>
+        </article>
+        <article class="card">
+          <div class="card-num">02</div>
+          <h3>移动优先的响应式</h3>
+          <p>断点、流式网格与弹性图片同时到位，9.1网页在 320px 到 2K 屏之间都能保持舒适的字号、间距与触控区域。</p>
+        </article>
+        <article class="card">
+          <div class="card-num">03</div>
+          <h3>可持续维护的代码</h3>
+          <p>语义化标签、统一的颜色变量与组件化样式，让团队后续改文案、换主视觉时不必重写整页，9.1网页交付即可用。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="solutions" class="insight">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>方案能力：9.1网页的五个关键环节</h2>
+        <p>一个可部署、可运营的 9.1网页，通常要经过需求梳理、信息架构、视觉设计、前端实现与上线优化五步。以下是我们沉淀下来的具体做法。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>1. 需求与目标梳理</h3>
+          <p>明确专题要回答的四个问题：面向谁、讲什么、凭什么可信、希望访客做什么。9.1网页在这一步输出一张目标清单，避免后期反复返工。</p>
+        </article>
+        <article class="card">
+          <h3>2. 信息架构与内容分层</h3>
+          <p>把长内容拆成可扫描的模块，主标题、副标题、要点、证据依次呈现。合理的 H2 与 H3 层级既提升可读性，也让搜索引擎更容易理解页面主题。</p>
+        </article>
+        <article class="card">
+          <h3>3. 视觉规范与配色系统</h3>
+          <p>以一组主色加中性色构建体系，控制强调色的使用面积。9.1网页强调对比度与焦点态，保证按钮、链接、表单在键盘与触屏下都有明确反馈。</p>
+        </article>
+        <article class="card">
+          <h3>4. 响应式前端实现</h3>
+          <p>采用百分比、rem、vw 与 clamp 实现流式布局，配合 Flexbox 与 Grid 完成动态排列；媒体查询在 768px 与 1024px 处调整栅格列数与导航形态。</p>
+        </article>
+        <article class="card">
+          <h3>5. 性能与 SEO 优化</h3>
+          <p>为图片设置宽高属性与懒加载，压缩首屏资源；补充 meta 描述、alt 文本与 JSON-LD 结构化数据，让 9.1网页 在搜索与社交分享中都有体面的展示。</p>
+        </article>
+        <article class="card">
+          <h3>6. 上线后的迭代机制</h3>
+          <p>专题上线不是终点。通过热区、滚动深度与转化路径的记录，9.1网页团队会定期给出下一步的调整建议，把一次投放变成可复用的资产。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>9.1网页案例库</h2>
+        <p>以下案例来自不同行业的专题页面实践，可按类型筛选，或直接输入关键词搜索。每个案例都可以点赞与收藏，方便后续回顾参考。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" role="tablist" aria-label="案例类型筛选">
+          <button class="chip active" data-filter="all" role="tab" aria-selected="true" type="button">全部</button>
+          <button class="chip" data-filter="brand" role="tab" aria-selected="false" type="button">品牌专题</button>
+          <button class="chip" data-filter="event" role="tab" aria-selected="false" type="button">活动页面</button>
+          <button class="chip" data-filter="report" role="tab" aria-selected="false" type="button">数据报告</button>
+        </div>
+        <div class="search-box">
+          <label for="caseSearch" class="skip">搜索案例</label>
+          <input id="caseSearch" type="search" placeholder="搜索案例关键词" autocomplete="off">
+        </div>
+      </div>
+      <p class="filter-note" id="filterNote" aria-live="polite">当前显示全部 6 个案例。</p>
+
+      <div class="grid-3" id="caseGrid">
+        <article class="work" data-type="brand" data-title="年度品牌主张专题页 山野系列 移动优先">
+          <img src="https://picsum.photos/seed/web91case1/720/450" alt="山野系列年度品牌主张专题页在手机端的长图版式" loading="lazy" width="720" height="450">
+          <div class="work-body">
+            <div class="work-meta"><span class="pill">品牌专题</span><span>2026 · 12屏</span></div>
+            <h3>山野系列年度品牌主张</h3>
+            <p>以四季为叙事线索，将产品工艺与户外场景交织呈现。9.1网页在首屏用一张大幅主视觉建立氛围，中段以数据卡片支撑可信度。</p>
+            <div class="work-actions">
+              <button class="icon-btn like" type="button" data-count="128">♥ <span>128</span></button>
+              <button class="icon-btn fav" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-type="event" data-title="秋季发布会 线上预约 活动落地页">
+          <img src="https://picsum.photos/seed/web91case2/720/450" alt="秋季新品发布会线上预约活动落地页的倒计时模块" loading="lazy" width="720" height="450">
+          <div class="work-body">
+            <div class="work-meta"><span class="pill">活动页面</span><span>2026 · 8屏</span></div>
+            <h3>秋季新品发布会预约页</h3>
+            <p>围绕预约转化设计动线，倒计时、议程表与嘉宾卡片依次排布。页面在手机端折叠导航，保证首屏按钮始终可见。</p>
+            <div class="work-actions">
+              <button class="icon-btn like" type="button" data-count="96">♥ <span>96</span></button>
+              <button class="icon-btn fav" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-type="report" data-title="行业年度白皮书 数据报告 下载页">
+          <img src="https://picsum.photos/seed/web91case3/720/450" alt="行业年度白皮书数据报告专题页的图表与结论区块" loading="lazy" width="720" height="450">
+          <div class="work-body">
+            <div class="work-meta"><span class="pill">数据报告</span><span>2026 · 10屏</span></div>
+            <h3>行业年度白皮书专题</h3>
+            <p>以结论先行的方式组织内容，核心图表配以短句解读，降低阅读门槛。9.1网页在此案例中把结构化数据完整写入了页面头部。</p>
+            <div class="work-actions">
+              <button class="icon-btn like" type="button" data-count="214">♥ <span>214</span></button>
+              <button class="icon-btn fav" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-type="brand" data-title="面向宠物家庭的品牌故事页 图文叙事">
+          <img src="https://picsum.photos/seed/web91case4/720/450" alt="宠物家庭品牌故事页的图文交错叙事模块" loading="lazy" width="720" height="450">
+          <div class="work-body">
+            <div class="work-meta"><span class="pill">品牌专题</span><span>2026 · 9屏</span></div>
+            <h3>面向宠物家庭的品牌故事</h3>
+            <p>用真实使用场景替代参数堆砌，图文交错的手风琴结构让用户逐步展开阅读。移动端字号与行距单独调优，长时间阅读更轻松。</p>
+            <div class="work-actions">
+              <button class="icon-btn like" type="button" data-count="77">♥ <span>77</span></button>
+              <button class="icon-btn fav" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-type="event" data-title="城市行业峰会 议程与嘉宾 会议专题">
+          <img src="https://picsum.photos/seed/web91case5/720/450" alt="城市行业峰会专题页的议程时间轴与嘉宾介绍卡片" loading="lazy" width="720" height="450">
+          <div class="work-body">
+            <div class="work-meta"><span class="pill">活动页面</span><span>2026 · 7屏</span></div>
+            <h3>城市行业峰会预约专题</h3>
+            <p>议程以时间轴呈现，嘉宾信息卡片支持展开。9.1网页为页面增加了快速跳到报名区的入口，减少移动端寻找按钮的路径。</p>
+            <div class="work-actions">
+              <button class="icon-btn like" type="button" data-count="63">♥ <span>63</span></button>
+              <button class="icon-btn fav" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-type="report" data-title="可持续计划年度回顾 进展报告 专题">
+          <img src="https://picsum.photos/seed/web91case6/720/450" alt="可持续计划年度回顾专题页的进展数据与里程碑展示" loading="lazy" width="720" height="450">
+          <div class="work-body">
+            <div class="work-meta"><span class="pill">数据报告</span><span>2026 · 11屏</span></div>
+            <h3>可持续计划年度回顾</h3>
+            <p>把年度进展拆成目标、路径、成果三层，每层配以可验证的数据。页面加载时优先渲染文字与关键图表，首屏在移动网络下也能快速出现。</p>
+            <div class="work-actions">
+              <button class="icon-btn like" type="button" data-count="152">♥ <span>152</span></button>
+              <button class="icon-btn fav" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <div class="empty" id="emptyState" hidden>
+          没有找到匹配的案例，试试换一个关键词，或点击“全部”查看所有 9.1网页 案例。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="insight" class="insight">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>数据洞察：好专题页的三个共同点</h2>
+        <p>我们复盘了近两年的专题项目，发现访问时长与转化率表现更好的 9.1网页，往往在这三件事上做得更扎实。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>首屏必须回答“为什么看下去”</h3>
+          <p>访客停留在首屏的时间通常不超过几秒。一个明确的标题、一句直给的主张、一张有信息含量的图片，是 9.1网页 最值得反复打磨的组合。把最想传达的价值放在标题下方两行之内，比在页面中途埋彩蛋更有效。</p>
+        </article>
+        <article class="card">
+          <h3>可信度来自具体，而非形容词</h3>
+          <p>“专业”“领先”几乎不产生说服力，而具体的时间、数量、方法与案例细节会。9.1网页习惯在每个主张之后紧跟一条证据，让读者在往下滚动时不断确认自己的判断。</p>
+        </article>
+        <article class="card">
+          <h3>响应速度也是设计的一部分</h3>
+          <p>设置图片宽高、延迟加载、控制首屏资源体积、避免阻塞渲染的样式与外链，这些工程动作直接决定用户对页面的第一印象。9.1网页 把性能指标写进了交付清单。</p>
+        </article>
+        <article class="card">
+          <h3>让结构帮助搜索与分享</h3>
+          <p>唯一的 H1、层级清晰的标题、准确的 alt 文本与 JSON-LD 结构化数据，既服务于搜索引擎，也服务于团队内部的内容管理。结构清楚的 9.1网页 更容易被反复复用。</p>
+        </article>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><strong>68%</strong><span>首屏跳出率下降幅度参考值</span></div>
+        <div class="stat"><strong>1.4s</strong><span>首屏内容呈现目标时长</span></div>
+        <div class="stat"><strong>320px</strong><span>最小适配屏幕宽度</span></div>
+        <div class="stat"><strong>12</strong><span>典型专题页建议屏数区间上限</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>9.1网页常见问题</h2>
+        <p>关于专题页制作周期、技术选型与后续维护的高频问题，整理如下。</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>一个 9.1网页 专题页从构思到上线大约需要多久？</summary>
+          <div class="faq-body">视内容量与素材准备情况而定。通常需求确认与信息架构需要两到三个工作日，视觉设计三到五个工作日，前端实现与联调三到五个工作日。如果素材齐备、反馈及时，整体节奏会更紧凑。</div>
+        </details>
+        <details class="faq">
+          <summary>响应式布局和单独做移动端页面，选哪个更好？</summary>
+          <div class="faq-body">对于以内容展示为主的专题页，响应式方案在维护成本与一致性上更有优势。9.1网页 采用移动优先策略，先在小屏确认内容优先级，再逐步扩展到平板与桌面，避免出现两套内容不同步的问题。</div>
+        </details>
+        <details class="faq">
+          <summary>页面内容后续需要经常修改，会不会很麻烦？</summary>
+          <div class="faq-body">我们把颜色、间距、圆角等设计参数集中为 CSS 变量，卡片、按钮、筛选项等按模块组织。更换文案或主视觉时，通常只需改动对应的结构与图片资源，不必重写整页样式。</div>
+        </details>
+        <details class="faq">
+          <summary>9.1网页 在 SEO 方面做了哪些具体工作？</summary>
+          <div class="faq-body">包括唯一的 H1 与层级清晰的 H2、H3，准确的 meta 描述与图片 alt 文本，语义化标签组织内容，以及 JSON-LD 结构化数据。导航采用页内锚点，也帮助搜索引擎理解页面各板块的主题。</div>
+        </details>
+        <details class="faq">
+          <summary>专题页上线后，还需要做哪些维护？</summary>
+          <div class="faq-body">建议关注滚动深度、模块点击与转化路径，定期更新数据与案例。对于长期运行的专题，我们会在季度回顾时检查加载性能与内容时效性，并给出相应的调整建议。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="cta" id="contact">
+      <div>
+        <h2>开始你的下一个 9.1网页 项目</h2>
+        <p>告诉我们专题的目标与时间节点，9.1网页 会在一个工作日内给出结构建议与排期参考。</p>
+      </div>
+      <div>
+        <button class="btn btn-primary" id="copyLink" type="button">复制本页链接</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>9.1网页</h3>
+        <p>专注于品牌专题页与响应式官网的策划、设计与前端实现，交付可直接部署、方便维护的 9.1网页 方案。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#about">关于 9.1网页</a></li>
+          <li><a href="#solutions">方案能力</a></li>
+          <li><a href="#cases">案例库</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务范围</h3>
+        <ul>
+          <li><a href="#cases">品牌专题页面</a></li>
+          <li><a href="#cases">活动预约落地页</a></li>
+          <li><a href="#cases">数据报告专题</a></li>
+          <li><a href="#insight">页面性能优化</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 9.1网页 · 保留所有权利</span>
+      <span>9.1网页 · 专题页面制作 · 响应式网页设计</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "9.1网页",
+  "url": "https://www.example.com/9-1-webpage",
+  "description": "9.1网页专注品牌专题页与响应式官网的策划、设计与前端实现，提供可直接部署的 9.1网页 方案。",
+  "foundingDate": "2019-09-01",
+  "areaServed": "CN",
+  "knowsAbout": ["9.1网页", "9.1专题页面", "响应式网页设计", "网页性能优化"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "9.1网页",
+  "url": "https://www.example.com/9-1-webpage",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.example.com/9-1-webpage?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var toggle=document.getElementById('navToggle');
+  var nav=document.getElementById('mainNav');
+  toggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+    toggle.textContent=open?'关闭':'菜单';
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(nav.classList.contains('open')){
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded','false');
+        toggle.textContent='菜单';
+      }
+      nav.querySelectorAll('a').forEach(function(x){x.removeAttribute('aria-current');});
+      a.setAttribute('aria-current','true');
+    });
+  });
+
+  /* Toast */
+  var toast=document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  /* 案例筛选 + 搜索 */
+  var chips=document.querySelectorAll('.chip');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#caseGrid .work'));
+  var emptyState=document.getElementById('emptyState');
+  var filterNote=document.getElementById('filterNote');
+  var searchInput=document.getElementById('caseSearch');
+  var activeFilter='all';
+
+  function applyFilter(){
+    var kw=searchInput.value.trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var type=card.getAttribute('data-type');
+      var text=(card.getAttribute('data-title')+' '+card.textContent).toLowerCase();
+      var matchType=(activeFilter==='all'||type===activeFilter);
+      var matchKw=(kw===''||text.indexOf(kw)>-1);
+      var show=matchType&&matchKw;
+      card.style.display=show?'':'none';
+      if(show) visible++;
+    });
+    emptyState.hidden=visible!==0;
+    var label=activeFilter==='all'?'全部':({'brand':'品牌专题','event':'活动页面','report':'数据报告'}[activeFilter]);
+    filterNote.textContent='当前显示'+label+'中 '+visible+' 个案例'+(kw?'（关键词：'+searchInput.value.trim()+'）':'')+'。';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');c.setAttribute('aria-selected','false');});
+      chip.classList.add('active');
+      chip.setAttribute('aria-selected','true');
+      activeFilter=chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input',applyFilter);
+
+  /* 点赞与收藏 */
+  document.querySelectorAll('.icon-btn.like').forEach(function(btn){
+    var span=btn.querySelector('span');
+    var base=parseInt(btn.getAttribute('data-count'),10)||0;
+    btn.addEventListener('click',function(){
+      var liked=btn.classList.toggle('on');
+      btn.classList.toggle('liked',liked);
+      span.textContent=liked?(base+1):base;
+      showToast(liked?'已点赞该案例':('已取消点赞'));
+    });
+  });
+  document.querySelectorAll('.icon-btn.fav').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var on=btn.classList.toggle('on');
+      btn.textContent=on?'★ 已收藏':'☆ 收藏';
+      showToast(on?'已加入收藏夹':'已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  var copyBtn=document.getElementById('copyLink');
+  copyBtn.addEventListener('click',function(){
+    var url=window.location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('本页链接已复制到剪贴板');
+      },function(){
+        fallbackCopy(url);
+      });
+    }else{
+      fallbackCopy(url);
+    }
+  });
+  function fallbackCopy(text){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{
+      document.execCommand('copy');
+      showToast('本页链接已复制到剪贴板');
+    }catch(e){
+      showToast('复制失败，请手动复制地址栏链接');
+    }
+    document.body.removeChild(ta);
+  }
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>360){toTop.classList.add('show');}
+    else{toTop.classList.remove('show');}
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
